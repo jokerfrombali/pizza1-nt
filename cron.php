@@ -65,9 +65,8 @@ $mark = $DIR . '/summary.txt';
 $today = date('Y-m-d');
 $sent = file_exists($mark) ? trim(file_get_contents($mark)) : '';
 
-if ((int) date('G') === $SUMMARY_H && $sent !== $today) {
-    @file_put_contents($mark, $today);
-
+/* догоняющая отправка: если в 9 часов не сработало, уйдёт при первом запуске после 9 */
+if ((int) date('G') >= $SUMMARY_H && $sent !== $today) {
     $from = strtotime('yesterday');
     $to   = strtotime('today');
     $cnt = 0; $sum = 0; $late = 0; $cancel = 0;
@@ -100,9 +99,12 @@ if ((int) date('G') === $SUMMARY_H && $sent !== $today) {
     if ($cancel) { $t .= "\n✖️ Отменено: {$cancel}"; }
     if (!$cnt)   { $t = "📊 <b>Сводка за " . date('d.m.Y', $from) . "</b>\n\nЗаказов не было."; }
 
+    /* отметка только после отправки: tg_call при сбое сети ставит сообщение в очередь,
+       так что к этому моменту сводка либо ушла, либо гарантированно будет досыслана */
     tg_call('sendMessage', array(
         'chat_id' => $OWNER_ID, 'parse_mode' => 'HTML', 'text' => $t
     ));
+    @file_put_contents($mark, $today);
     $log[] = 'сводка отправлена';
 }
 
