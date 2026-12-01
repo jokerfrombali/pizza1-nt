@@ -1,6 +1,6 @@
 <?php
 /* Заявки на франшизу со страницы /franshiza.html.
-   Заявка уходит владельцу в Телеграм и сохраняется в orders/franchise.log
+   Заявка уходит в группу заявок в Телеграме и сохраняется в orders/franchise.log
    (папка orders/ не попадает в Git и не перезаписывается деплоем). */
 
 require dirname(__FILE__) . '/lib.php';
@@ -63,17 +63,9 @@ $text = "🤝 <b>Заявка на франшизу</b>\n\n"
     FILE_APPEND
 );
 
-/* группа для заявок (t.me/c/4343764414); можно переопределить в config.local.php */
-$frChat = !empty($FRANCHISE_CHAT) ? $FRANCHISE_CHAT : '-1004343764414';
-$send = array('chat_id' => $frChat, 'parse_mode' => 'HTML', 'text' => $text);
-if (!empty($FRANCHISE_THREAD)) { $send['message_thread_id'] = $FRANCHISE_THREAD; }
-
-/* tg_call при сбое сети ставит сообщение в очередь, cron.php его дошлёт */
-$r = tg_call('sendMessage', $send);
-if (is_array($r) && empty($r['ok'])) {
-    /* Телеграм отказал (бот не в группе, неверный чат) — заявка уходит владельцу лично */
-    tg_call('sendMessage', array('chat_id' => $OWNER_ID, 'parse_mode' => 'HTML',
-        'text' => $text . "\n\n⚠️ В группу заявок не отправилось: " . $h(isset($r['description']) ? $r['description'] : 'ошибка')));
-}
+/* группа заявок t.me/c/4343764414, тема «Франшиза» (546); можно переопределить в config.local.php */
+lead_send($text,
+    !empty($FRANCHISE_CHAT) ? $FRANCHISE_CHAT : '-1004343764414',
+    isset($FRANCHISE_THREAD) ? (string)$FRANCHISE_THREAD : '546');
 
 fr_out(200, array('ok' => true));

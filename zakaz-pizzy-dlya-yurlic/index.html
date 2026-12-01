@@ -131,15 +131,10 @@ document.getElementById('cSend').addEventListener('click', function () {
   }
   err.hidden = true;
   btn.disabled = true; btn.textContent = 'Отправляем…';
-  fetch('/order.php', {
+  fetch('/zayavka-yurlic.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      items: [{ name: 'ЗАЯВКА ДЛЯ ЮРЛИЦА', qty: 1, sum: 0 }],
-      total: 0, ship: 0, name: name, phone: phone,
-      addr: note || '—', fulfil: 'delivery',
-      payer: 'company', pay: 'счёт на организацию'
-    })
+    body: JSON.stringify({ name: name, phone: phone, comment: note })
   }).then(function (r) { return r.json(); }).then(function (res) {
     if (!res.ok) throw new Error();
     try { if (window.ym) ym(111258020, 'reachGoal', 'corp_lead'); } catch (e) {}

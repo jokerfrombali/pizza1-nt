@@ -248,3 +248,22 @@ function orders_all($limit = 200) {
     usort($out, function ($a, $b) { return $b['created'] - $a['created']; });
     return array_slice($out, 0, $limit);
 }
+
+/* Заявки с сайта (франшиза, юрлица) — в группу заявок, в нужную тему.
+   Если тема не найдена — в группу без темы; если и группа отказала — владельцу лично.
+   При сбое сети tg_call сам ставит сообщение в очередь. */
+function lead_send($text, $chat, $thread) {
+    global $OWNER_ID;
+    $send = array('chat_id' => $chat, 'parse_mode' => 'HTML', 'text' => $text);
+    if ($thread !== '') { $send['message_thread_id'] = $thread; }
+    $r = tg_call('sendMessage', $send);
+    if (!is_array($r) || !empty($r['ok'])) { return; }
+    if ($thread !== '') {
+        unset($send['message_thread_id']);
+        $r = tg_call('sendMessage', $send);
+        if (!is_array($r) || !empty($r['ok'])) { return; }
+    }
+    $why = isset($r['description']) ? $r['description'] : 'ошибка';
+    tg_call('sendMessage', array('chat_id' => $OWNER_ID, 'parse_mode' => 'HTML',
+        'text' => $text . "\n\n⚠️ В группу заявок не отправилось: " . htmlspecialchars($why, ENT_QUOTES, 'UTF-8')));
+}
