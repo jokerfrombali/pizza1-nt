@@ -232,8 +232,8 @@ const ZONES = [
   { area:'Черноисточинск',    free:4000, price:700, time:'90 мин' }
 ];
 
-/* что предлагаем добавить к заказу */
-const UPSELL = ['e-sauce', 'e-mayo', 'd-coffee', 'd-tealem', 'e-sauceb', 'e-boxm'];
+/* что предлагаем добавить к заказу: в первую очередь соусы (кофе почти не берут — убран) */
+const UPSELL = ['e-sauce', 'e-sauceb', 'e-mayo', 'd-tealem', 'e-boxm'];
 
 /* ---------- утилиты ---------- */
 const $  = (s, r = document) => r.querySelector(s);
