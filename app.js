@@ -462,9 +462,14 @@ function cardHTML(p) {
     </article>`;
 }
 
+let POPULAR = null;   // название пиццы → порций продано (popular.php)
 function renderMenu() {
   $('#sections').innerHTML = CATS.map(c => {
-    const items = MENU.filter(p => p.cat === c.id);
+    let items = MENU.filter(p => p.cat === c.id);
+    if (c.id === 'pizza' && POPULAR) {
+      const n = p => POPULAR[p.name] || 0;
+      items = items.map((p, i) => [p, i]).sort((a, b) => n(b[0]) - n(a[0]) || a[1] - b[1]).map(x => x[0]);
+    }
     if (!items.length) return '';
     return `<section class="catsec" id="cat-${c.id}" data-cat="${c.id}">
       <h2 class="sec">${c.label}</h2>
@@ -1719,6 +1724,9 @@ renderShop();
 renderStories();
 renderTabs();
 renderMenu();
+fetch('popular.php').then(r => r.ok ? r.json() : null).then(d => {
+  if (d && d.pizza && Object.keys(d.pizza).length) { POPULAR = d.pizza; renderMenu(); }
+}).catch(() => {});
 renderCart();
 initOrderTrack();
 initScrollSpy();
