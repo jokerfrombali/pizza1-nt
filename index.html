@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=01122026c">
+<link rel="stylesheet" href="styles.css?v=01122026e">
 <link rel="stylesheet" href="/seo.css?v=11092026">
 <link rel="canonical" href="https://pizza1nt.ru/">
 <link rel="icon" href="logo.png" type="image/png">
@@ -31,6 +31,7 @@
     <a href="/istoriya-piccerii-nizhniy-tagil/">О пиццерии</a>
     <a href="#where">Контакты</a>
     <a href="/zakaz-pizzy-dlya-yurlic/">Заказ для офиса</a>
+    <a href="/franshiza.html">Франшиза</a>
         <div class="topnav__info" id="navInfo"></div>
   </div>
 </nav>
@@ -177,6 +178,7 @@
     <a href="/istoriya-piccerii-nizhniy-tagil/">О пиццерии</a>
     <a href="#where">Контакты</a>
     <a href="/zakaz-pizzy-dlya-yurlic/">Заказ для офиса</a>
+    <a href="/franshiza.html">Франшиза</a>
       </div>
   <div class="drawer__info" id="drawerInfo"></div>
 </nav>
@@ -218,7 +220,7 @@
       <p class="modal__pickup">Выставим счёт и пришлём закрывающие документы. Безналичная оплата в разработке — счёт подтвердим по телефону.</p>
     </div>
 
-    <div class="field">
+    <div class="field" hidden>
       <label for="fPromo">Промокод</label>
       <input id="fPromo" placeholder="если есть" autocomplete="off">
       <p class="field__hint" id="promoHint"></p>
@@ -226,17 +228,16 @@
 
     <p class="modal__label">Оплата</p>
     <div class="payopts" id="payOpts" role="group" aria-label="Способ оплаты">
-      <button data-p="sbp" aria-pressed="false">СБП<small>тест</small></button>
-      <button data-p="card" aria-pressed="false">Картой онлайн<small>тест</small></button>
-      <button data-p="cash" aria-pressed="false">При получении</button>
+      <button data-p="cash" aria-pressed="true">При получении<small>наличными или картой</small></button>
     </div>
     <div class="modal__sum" id="modalSum"></div>
 
     <label class="consent" for="fConsent">
       <input type="checkbox" id="fConsent">
       <span class="consent__box" aria-hidden="true"></span>
-      <span class="consent__txt">Согласен на обработку персональных данных по <a href="#policy">политике конфиденциальности</a>. <a href="#policy" data-sec="withdraw">Как отозвать согласие</a></span>
+      <span class="consent__txt">Согласен на обработку персональных данных по <a href="#policy">политике конфиденциальности</a><button type="button" class="consent__star" id="consentStar" aria-expanded="false" aria-controls="consentNote" aria-label="Как отозвать согласие">*</button></span>
     </label>
+    <p class="consent__note" id="consentNote" hidden>* Отозвать согласие можно в любой момент: позвоните +7 912 609-77-00 (10:00–20:00) и назовите имя и телефон из заказа — мы удалим ваши данные.</p>
 
     <p class="modal__err" id="modalErr" hidden></p>
     <button class="pill pill--amber cart__submit" id="modalSubmit">Подтвердить заказ</button>
@@ -273,7 +274,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="app.js?v=01122026c"></script>
+<script src="app.js?v=01122026e"></script>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">

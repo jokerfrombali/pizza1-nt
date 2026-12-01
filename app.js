@@ -323,7 +323,7 @@ const artOf = (p, vi, big) => {
 /* ---------- состояние ---------- */
 let cart = [];
 let openProduct = null, openQty = 1, openVol = 0;
-let fulfil = 'delivery', payMethod = null, zoneIdx = 0, payer = 'person';
+let fulfil = 'delivery', payMethod = 'cash', zoneIdx = 0, payer = 'person';
 
 const save = () => { try { localStorage.setItem('pizza1_cart', JSON.stringify(cart)); } catch {} };
 const load = () => { try { cart = JSON.parse(localStorage.getItem('pizza1_cart')) || []; } catch { cart = []; } };
@@ -1136,6 +1136,12 @@ function closeCheckout() {
   $('#cartPanel').classList.remove('is-checkout');
 }
 $('#modalCancel').addEventListener('click', closeCheckout);
+$('#consentStar').addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  const n = $('#consentNote'), b = e.currentTarget;
+  n.hidden = !n.hidden;
+  b.setAttribute('aria-expanded', String(!n.hidden));
+});
 $('#fConsent').addEventListener('change', e => {
   if (e.target.checked) { e.target.closest('.consent').classList.remove('is-err'); $('#modalErr').hidden = true; }
 });
@@ -1460,9 +1466,6 @@ function renderShop() {
         <div class="pay"><span class="pay__ic">${navIcon('pin')}</span>
           <b>При самовывозе</b><span>На кассе наличными или банковской картой</span>
           <em class="pay__tag pay__tag--ok">работает</em></div>
-        <div class="pay"><span class="pay__ic">${navIcon('phone')}</span>
-          <b>Онлайн: СБП и карта</b><span>QR-код в приложении банка или оплата картой на сайте</span>
-          <em class="pay__tag">тест</em></div>
       </div>
     </div>
 
