@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=08090510">
-<link rel="stylesheet" href="/seo.css?v=01122026">
+<link rel="stylesheet" href="/seo.css?v=01122026b">
 <link rel="icon" href="/logo.png" type="image/png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Пицца №1", "servesCuisine": "Пицца", "priceRange": "₽₽", "url": "https://pizza1nt.ru", "telephone": "+7 912 609-77-00", "foundingDate": "1993", "address": {"@type": "PostalAddress", "streetAddress": "ул. Куйбышева, 14", "addressLocality": "Нижний Тагил", "postalCode": "622030", "addressRegion": "Свердловская область", "addressCountry": "RU"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "20:00"}], "areaServed": [{"@type": "City", "name": "Нижний Тагил"}], "alternateName": ["Пицца у цирка", "Пицца на Первомайской"], "hasMap": "https://go.2gis.com/Q0HFx"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит франшиза пиццерии Пицца №1?", "acceptedAnswer": {"@type": "Answer", "text": "Готового пакета с ценой пока нет: мы собираем заявки и разговариваем с каждым, кто хочет открыть пиццерию. Стоимость и формат зависят от города и помещения, обсудим их лично."}}, {"@type": "Question", "name": "Есть ли паушальный взнос и роялти?", "acceptedAnswer": {"@type": "Answer", "text": "Условия ещё не утверждены. Мы не публикуем цифры, пока не готовы за них отвечать, — расскажем при звонке, когда будет готово предложение."}}, {"@type": "Question", "name": "В каких городах можно открыть пиццерию?", "acceptedAnswer": {"@type": "Answer", "text": "Рассматриваем любые города, в первую очередь Свердловскую область и Урал. Укажите свой город в заявке."}}, {"@type": "Question", "name": "Нужен ли опыт в общепите?", "acceptedAnswer": {"@type": "Answer", "text": "Опыт помогает, но не обязателен. Мы готовим пиццу с 1993 года и можем показать кухню изнутри: тесто, начинки, работу смены и доставки."}}, {"@type": "Question", "name": "Что будет после заявки?", "acceptedAnswer": {"@type": "Answer", "text": "Мы позвоним по указанному телефону, спросим про город и ваши планы и расскажем, на каком этапе подготовка франшизы."}}]}</script>
@@ -61,19 +61,40 @@
 <h1>Франшиза пиццы «Пицца №1»</h1>
 <p class="lead">Хотите открыть пиццерию в своём городе? Мы готовим франшизу и собираем заявки.
 Готового предложения пока нет — оставьте город, имя и телефон, и мы обсудим, как это может выглядеть у вас.</p>
-<ul class="seo__facts"><li>С 1993 года</li><li>Своё тесто и рецептуры</li><li>Пицца порциями и целиком</li><li>Доставка и самовывоз</li></ul>
+<ul class="seo__facts"><li>С 1993 года</li><li>Своё тесто и рецептуры</li><li>1 пиццерия — пока</li><li>24 района доставки</li><li>Доставка и самовывоз</li></ul>
 
 <div class="fr">
 <div class="fr__about">
-<h2>Почему «Пицца №1»</h2>
-<p>Мы — первая пиццерия Нижнего Тагила: «та самая пицца у цирка» работает с 1993 года.
-За это время сложились рецептуры, которые знает весь город, и простое меню, которое
-легко повторить на другой кухне.</p>
-<div class="seo__grid">
-<div class="seo__card"><h3>Проверенный продукт</h3><p class="desc">Тридцать с лишним лет одна и та же пицца, которую заказывают семьями, офисами и на праздники.</p></div>
-<div class="seo__card"><h3>Простой формат</h3><p class="desc">Пицца порциями по 150 г и целая на 8 порций, напитки, соусы. Без сложной кухни и длинного меню.</p></div>
-<div class="seo__card"><h3>Своё производство</h3><p class="desc">Тесто замешиваем сами. Покажем, как устроены кухня, заготовки и смена.</p></div>
-<div class="seo__card"><h3>Доставка и сайт</h3><p class="desc">Онлайн-заказ, уведомления кухне в Телеграм, доска заказов — всё это уже работает у нас.</p></div>
+<h2>Пицца, которая складывается</h2>
+<p>Наш бизнес — как пицца из шести кусочков. Пять уже на месте и проверены 33 годами работы.
+Шестой — ваш город. Нажмите на кусочек, чтобы узнать подробнее.</p>
+<div class="pz" id="pz">
+<svg class="pz__svg" viewBox="-20 -20 440 440" aria-label="Пицца из шести кусочков-пазлов"><g class="pz__s" data-i="0" tabindex="0" role="button" aria-label="Проверенный продукт" style="--dx:30px;--dy:-52px;--d:0.00s">
+<path class="pz__crust" d="M200,200 L203.9,16.0 A184,184 0 0 1 357.4,104.7 Z"/><circle class="pz__knob" cx="298.0" cy="30.3" r="13"/>
+<circle class="pz__top" cx="219.8" cy="136.8" r="9"/><circle class="pz__top" cx="299.9" cy="86.9" r="8"/><circle class="pz__top" cx="238.8" cy="61.8" r="6"/>
+<text x="253.4" y="101.6" class="pz__num">33 года</text>
+<text x="253.4" y="121.6" class="pz__lbl">Продукт</text></g><g class="pz__s" data-i="1" tabindex="0" role="button" aria-label="Простое меню" style="--dx:60px;--dy:0px;--d:0.12s">
+<path class="pz__crust" d="M200,200 L361.2,111.4 A184,184 0 0 1 361.2,288.6 Z"/><circle class="pz__knob" cx="396.0" cy="200.0" r="13"/>
+<circle class="pz__top" cx="264.6" cy="185.5" r="9"/><circle class="pz__top" cx="347.9" cy="230.0" r="8"/><circle class="pz__top" cx="339.1" cy="164.5" r="6"/>
+<text x="306.7" y="194.0" class="pz__num">2 формата</text>
+<text x="306.7" y="214.0" class="pz__lbl">Меню</text></g><g class="pz__s" data-i="2" tabindex="0" role="button" aria-label="Своё тесто" style="--dx:30px;--dy:52px;--d:0.24s">
+<path class="pz__crust" d="M200,200 L357.4,295.3 A184,184 0 0 1 203.9,384.0 Z"/><circle class="pz__knob" cx="298.0" cy="369.7" r="13"/>
+<circle class="pz__top" cx="244.8" cy="248.8" r="9"/><circle class="pz__top" cx="248.0" cy="343.0" r="8"/><circle class="pz__top" cx="300.3" cy="302.7" r="6"/>
+<text x="253.4" y="286.4" class="pz__num">100%</text>
+<text x="253.4" y="306.4" class="pz__lbl">Своё тесто</text></g><g class="pz__s" data-i="3" tabindex="0" role="button" aria-label="Доставка" style="--dx:-30px;--dy:52px;--d:0.36s">
+<path class="pz__crust" d="M200,200 L196.1,384.0 A184,184 0 0 1 42.6,295.3 Z"/><circle class="pz__knob" cx="102.0" cy="369.7" r="13"/>
+<circle class="pz__top" cx="180.2" cy="263.2" r="9"/><circle class="pz__top" cx="100.1" cy="313.1" r="8"/><circle class="pz__top" cx="161.2" cy="338.2" r="6"/>
+<text x="146.6" y="286.4" class="pz__num">24 района</text>
+<text x="146.6" y="306.4" class="pz__lbl">Доставка</text></g><g class="pz__s" data-i="4" tabindex="0" role="button" aria-label="Онлайн-заказ" style="--dx:-60px;--dy:0px;--d:0.48s">
+<path class="pz__crust" d="M200,200 L38.8,288.6 A184,184 0 0 1 38.8,111.4 Z"/><circle class="pz__knob" cx="4.0" cy="200.0" r="13"/>
+<circle class="pz__top" cx="135.4" cy="214.5" r="9"/><circle class="pz__top" cx="52.1" cy="170.0" r="8"/><circle class="pz__top" cx="60.9" cy="235.5" r="6"/>
+<text x="93.3" y="194.0" class="pz__num">1 клик</text>
+<text x="93.3" y="214.0" class="pz__lbl">Онлайн</text></g><g class="pz__s pz__s--miss" data-i="5" tabindex="0" role="button" aria-label="Недостающий кусочек" style="--dx:-30px;--dy:-52px;--d:0.60s">
+<path class="pz__crust" d="M200,200 L42.6,104.7 A184,184 0 0 1 196.1,16.0 Z"/><circle class="pz__knob" cx="102.0" cy="30.3" r="13"/>
+
+<text x="146.6" y="101.6" class="pz__num">?</text>
+<text x="146.6" y="121.6" class="pz__lbl">Ваш город</text></g></svg>
+<ul class="pz__cards"><li class="pz__c is-on" data-i="0"><b>33 года</b><h3>Проверенный продукт</h3><p>С 1993 года одна и та же пицца, которую в Тагиле заказывают семьями, офисами и на праздники.</p></li><li class="pz__c" data-i="1"><b>2 формата</b><h3>Простое меню</h3><p>Порция 150 г и целая пицца на 8 порций. Плюс напитки и соусы. Кухню легко повторить.</p></li><li class="pz__c" data-i="2"><b>100%</b><h3>Своё тесто</h3><p>Тесто замешиваем сами каждый день. Научим так же — на нашей кухне в Нижнем Тагиле.</p></li><li class="pz__c" data-i="3"><b>24 района</b><h3>Доставка</h3><p>Возим по всему городу и в пригороды, в среднем за 45 минут. Покажем, как устроить логистику.</p></li><li class="pz__c" data-i="4"><b>1 клик</b><h3>Онлайн-заказ</h3><p>Сайт с корзиной, заказы сразу в Телеграм кухни, доска «Новые / Выданы», утренняя сводка продаж.</p></li><li class="pz__c pz__c--miss" data-i="5"><b>Ваш город</b><h3>Недостающий кусочек</h3><p>Пока у нас одна пиццерия. Следующая может быть вашей — оставьте заявку.</p><a class="" href="#frForm">Оставить заявку →</a></li></ul>
 </div>
 </div>
 
@@ -139,7 +160,7 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (r) {
         if (r.ok) {
-          f.reset(); msg.textContent = 'Спасибо! Заявка отправлена, мы перезвоним.'; msg.classList.add('is-ok');
+          f.reset(); msg.textContent = 'Спасибо! Заявка отправлена, мы перезвоним.'; msg.classList.add('is-ok'); document.dispatchEvent(new Event('franchise:sent'));
           if (window.ym) { try { ym(111258020, 'reachGoal', 'franchise_lead'); } catch (_) {} }
         } else {
           msg.textContent = r.error === 'too_fast' ? 'Заявка уже отправлена, подождите полминуты.' : 'Не получилось отправить. Позвоните: +7 912 609-77-00.';
@@ -149,6 +170,16 @@
       .catch(function () { msg.textContent = 'Нет связи. Позвоните: +7 912 609-77-00.'; msg.classList.add('is-err'); })
       .then(function () { btn.disabled = false; });
   });
+})();
+</script>
+<script>
+(function(){var pz=document.getElementById('pz');if(!pz)return;
+var s=pz.querySelectorAll('.pz__s'),c=pz.querySelectorAll('.pz__c');
+function pick(i){s.forEach(function(e){e.classList.toggle('is-on',e.dataset.i==i)});c.forEach(function(e){e.classList.toggle('is-on',e.dataset.i==i)});}
+s.forEach(function(e){e.addEventListener('click',function(){pick(e.dataset.i)});e.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();pick(e.dataset.i)}})});
+pick(0);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(x){if(x[0].isIntersecting){pz.classList.add('is-built');io.disconnect()}},{threshold:.35});io.observe(pz)}else pz.classList.add('is-built');
+document.addEventListener('franchise:sent',function(){pz.classList.add('is-full');pick(5)});
 })();
 </script>
 <!-- Yandex.Metrika counter -->

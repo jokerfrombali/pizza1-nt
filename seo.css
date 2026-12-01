@@ -85,3 +85,31 @@
 .fr__msg{min-height:1.4em;font-size:15px}
 .fr__msg.is-ok{color:var(--basil)}
 .fr__msg.is-err{color:#ff7b7b}
+/* франшиза: пицца-пазл */
+.pz{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin:14px 0}
+.pz__svg{width:100%;max-width:440px;margin:0 auto;display:block;overflow:visible}
+.pz__s{cursor:pointer;transform:translate(var(--dx),var(--dy)) rotate(8deg);transform-origin:200px 200px;opacity:.15;transition:transform .7s cubic-bezier(.2,.8,.2,1) var(--d),opacity .5s var(--d)}
+.pz.is-built .pz__s{transform:none;opacity:1}
+.pz__crust,.pz__knob{fill:#E8A33A;stroke:#B9661B;stroke-width:3}
+.pz__knob{stroke-width:2}
+.pz__top{fill:#C8281F;opacity:.85}
+.pz__num{font-family:var(--display);font-size:22px;fill:#1a0f06;text-anchor:middle;font-weight:700}
+.pz__lbl{font-size:13px;fill:#2b1a0b;text-anchor:middle;font-weight:600}
+.pz__s:hover .pz__crust,.pz__s:focus .pz__crust,.pz__s.is-on .pz__crust{fill:#F4BE5E}
+.pz__s:focus{outline:none}
+.pz__s--miss .pz__crust,.pz__s--miss .pz__knob{fill:rgba(232,163,58,.08);stroke:var(--amber-lt);stroke-dasharray:7 6}
+.pz__s--miss .pz__num{fill:var(--amber-lt);font-size:34px}
+.pz__s--miss .pz__lbl{fill:var(--amber-lt)}
+.pz.is-built .pz__s--miss{animation:pzpulse 2.4s ease-in-out 1.4s infinite}
+@keyframes pzpulse{50%{opacity:.55}}
+.pz.is-full .pz__s--miss{animation:none}
+.pz.is-full .pz__s--miss .pz__crust,.pz.is-full .pz__s--miss .pz__knob{fill:#E8A33A;stroke:#B9661B;stroke-dasharray:none}
+.pz.is-full .pz__s--miss .pz__num,.pz.is-full .pz__s--miss .pz__lbl{fill:#1a0f06}
+.pz__cards{list-style:none;padding:0;margin:0;max-width:none}
+.pz__c{display:none;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r,18px);padding:16px 18px;margin:0}
+.pz__c.is-on{display:block}
+.pz__c b{font-family:var(--display);font-size:30px;color:var(--amber-lt)}
+.pz__c h3{margin:4px 0 6px}
+.pz__c p{margin:0;color:#CFCCC6}
+.pz__c--miss{border-color:rgba(226,30,34,.55)}
+@media (prefers-reduced-motion:reduce){.pz__s{transition:none}.pz.is-built .pz__s--miss{animation:none}}
