@@ -116,3 +116,4 @@
 .seo .blog-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;max-width:74ch;margin:16px 0 22px;padding:12px 14px;background:var(--bg-2);border:1px solid rgba(226,30,34,.45);border-radius:14px;font-size:15px}
 .seo .blog-cta span{flex:1 1 260px}
 .seo .blog-cta a.pill{color:#fff;text-decoration:none;white-space:nowrap}
+.pervo-faq a,.pervo-now a:not(.pill){color:var(--amber-lt)}
