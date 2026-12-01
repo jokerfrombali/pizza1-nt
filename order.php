@@ -97,6 +97,7 @@ $o = array(
     'addr' => g($data, 'addr'), 'zone' => g($data, 'zone', 80),
     'fulfil' => g($data, 'fulfil', 20), 'payer' => g($data, 'payer', 20),
     'pay' => g($data, 'pay', 40),
+    'consent' => !empty($data['consent']) ? time() : 0,
     'company' => g($data, 'company', 120), 'inn' => g($data, 'inn', 20),
     'email' => g($data, 'email', 80),
     'eta' => 0, 'bonus' => 0

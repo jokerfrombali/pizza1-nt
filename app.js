@@ -323,7 +323,7 @@ const artOf = (p, vi, big) => {
 /* ---------- состояние ---------- */
 let cart = [];
 let openProduct = null, openQty = 1, openVol = 0;
-let fulfil = 'delivery', payMethod = 'cash', zoneIdx = 0, payer = 'person';
+let fulfil = 'delivery', payMethod = null, zoneIdx = 0, payer = 'person';
 
 const save = () => { try { localStorage.setItem('pizza1_cart', JSON.stringify(cart)); } catch {} };
 const load = () => { try { cart = JSON.parse(localStorage.getItem('pizza1_cart')) || []; } catch { cart = []; } };
@@ -977,9 +977,11 @@ const POLICY = {
       p: ['Состав корзины хранится локально в браузере Пользователя и не передаётся Оператору до момента оформления заказа.',
           'Оператор принимает разумные организационные и технические меры для защиты персональных данных от неправомерного доступа, изменения, раскрытия или уничтожения.',
           'Данные хранятся не дольше, чем этого требуют цели обработки и законодательство РФ.'] },
-    { h: '5. Права Пользователя',
-      p: ['Пользователь вправе запросить сведения об обработке своих данных, потребовать их уточнения, блокирования или удаления, а также отозвать согласие на обработку.',
-          'Для реализации своих прав Пользователь может обратиться к Оператору по адресу: [EMAIL].'] },
+    { h: '5. Права Пользователя и отзыв согласия', id: 'withdraw',
+      p: ['Пользователь вправе запросить сведения об обработке своих данных, потребовать их уточнения, блокирования или удаления, а также в любой момент отозвать согласие на обработку.',
+          'Как отозвать согласие: позвоните по телефону +7 912 609-77-00 (ежедневно с 10:00 до 20:00) или обратитесь лично по адресу: Нижний Тагил, ул. Куйбышева, 14. Назовите имя и номер телефона, указанные в заказе, и скажите, что отзываете согласие на обработку персональных данных.',
+          'После отзыва согласия Оператор прекращает обработку данных Пользователя и удаляет их в сроки, установленные Федеральным законом № 152-ФЗ «О персональных данных», если иное не требуется законодательством РФ (например, для бухгалтерского учёта по заказам юридических лиц).',
+          'По тому же телефону можно запросить сведения о своих данных или потребовать их исправления.'] },
     { h: '6. Файлы cookie',
       p: ['Сайт использует файлы cookie и аналогичные технологии для корректной работы интерфейса и сохранения состава корзины.',
           'Пользователь может отключить cookie в настройках браузера, однако это может ограничить работу отдельных функций Сайта.'] },
@@ -1003,7 +1005,7 @@ function renderPolicy() {
       <p class="policy__eyebrow">${POLICY.org}</p>
       <h1 class="policy__h1">Политика конфиденциальности</h1>
       ${POLICY.sections.map(sec => `
-        <section class="policy__sec">
+        <section class="policy__sec"${sec.id ? ` id="policy-${sec.id}"` : ''}>
           <h2>${sec.h}</h2>
           ${sec.p.map(x => `<p>${fill(x)}</p>`).join('')}
         </section>`).join('')}
@@ -1028,6 +1030,10 @@ document.addEventListener('click', e => {
   if (!link) return;
   e.preventDefault();
   openPolicy();
+  if (link.dataset.sec) {
+    const s = document.getElementById('policy-' + link.dataset.sec);
+    if (s) setTimeout(() => s.scrollIntoView({ block: 'start' }), 0);
+  }
 });
 
 (function initCookie(){
@@ -1073,7 +1079,7 @@ function renderModalSum() {
     ${t.box ? `<div class="tot"><span>Упаковка</span><span>${rub(t.box)}</span></div>` : ''}
     ${t.ship ? `<div class="tot"><span>Доставка</span><span>${rub(t.ship)}</span></div>` : ''}
     <div class="tot tot--big"><span>К оплате</span><span>${rub(t.total)}</span></div>
-    ${payMethod !== 'cash' ? '<p class="hint">Онлайн-оплата в тестовом режиме: деньги не списываются.</p>' : ''}`;
+    ${payMethod && payMethod !== 'cash' ? '<p class="hint">Онлайн-оплата в тестовом режиме: деньги не списываются.</p>' : ''}`;
 }
 
 $('#fulfil').addEventListener('click', e => {
@@ -1130,6 +1136,9 @@ function closeCheckout() {
   $('#cartPanel').classList.remove('is-checkout');
 }
 $('#modalCancel').addEventListener('click', closeCheckout);
+$('#fConsent').addEventListener('change', e => {
+  if (e.target.checked) { e.target.closest('.consent').classList.remove('is-err'); $('#modalErr').hidden = true; }
+});
 $('#modalSubmit').addEventListener('click', () => {
   const name  = $('#fName').value.trim();
   const phone = $('#fPhone').value.replace(/\D/g, '');
@@ -1156,6 +1165,18 @@ $('#modalSubmit').addEventListener('click', () => {
       return;
     }
   }
+  if (!payMethod) {
+    err.textContent = 'Выберите способ оплаты.';
+    err.hidden = false;
+    $('#payOpts').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+  }
+  if (!$('#fConsent').checked) {
+    err.textContent = 'Поставьте галочку согласия на обработку персональных данных.';
+    err.hidden = false;
+    $('#fConsent').closest('.consent').classList.add('is-err');
+    return;
+  }
   err.hidden = true;
 
   const t   = totals();
@@ -1174,6 +1195,7 @@ $('#modalSubmit').addEventListener('click', () => {
     zone: fulfil === 'delivery' && zoneChosen() ? zone().area : '',
     fulfil, payer,
     pay: PAY_LABEL[payMethod],
+    consent: true,
     company: payer === 'company' ? $('#fCompany').value.trim() : '',
     inn:     payer === 'company' ? $('#fInn').value.trim() : '',
     email:   payer === 'company' ? $('#fEmail').value.trim() : ''

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20112026i">
+<link rel="stylesheet" href="styles.css?v=01122026c">
 <link rel="stylesheet" href="/seo.css?v=11092026">
 <link rel="canonical" href="https://pizza1nt.ru/">
 <link rel="icon" href="logo.png" type="image/png">
@@ -226,11 +226,17 @@
 
     <p class="modal__label">Оплата</p>
     <div class="payopts" id="payOpts" role="group" aria-label="Способ оплаты">
-      <button data-p="sbp" aria-pressed="true">СБП<small>тест</small></button>
+      <button data-p="sbp" aria-pressed="false">СБП<small>тест</small></button>
       <button data-p="card" aria-pressed="false">Картой онлайн<small>тест</small></button>
       <button data-p="cash" aria-pressed="false">При получении</button>
     </div>
     <div class="modal__sum" id="modalSum"></div>
+
+    <label class="consent" for="fConsent">
+      <input type="checkbox" id="fConsent">
+      <span class="consent__box" aria-hidden="true"></span>
+      <span class="consent__txt">Согласен на обработку персональных данных по <a href="#policy">политике конфиденциальности</a>. <a href="#policy" data-sec="withdraw">Как отозвать согласие</a></span>
+    </label>
 
     <p class="modal__err" id="modalErr" hidden></p>
     <button class="pill pill--amber cart__submit" id="modalSubmit">Подтвердить заказ</button>
@@ -267,7 +273,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="app.js?v=20112026h"></script>
+<script src="app.js?v=01122026c"></script>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
