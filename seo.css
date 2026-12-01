@@ -69,3 +69,19 @@
 .seo .links a:hover{background:var(--bg-4)}
 .seo ul.dots{padding-left:20px}
 @media(max-width:640px){.seo h1{font-size:27px}.seomap{padding-top:24px}.seo .grid{grid-template-columns:1fr}}
+/* франшиза: заявка */
+.fr{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.fr{grid-template-columns:1fr}}
+.fr__form{margin:34px 0 0}
+.fr__form h2{margin-top:0}
+.fr__f{display:block;margin:12px 0}
+.fr__f span{display:block;font-size:14px;margin-bottom:5px}
+.fr__f input,.fr__f textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+.fr__f input:focus,.fr__f textarea:focus{outline:2px solid var(--amber);border-color:transparent}
+.fr__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fr__agree{font-size:13px}
+.fr__btn{border:0;cursor:pointer;font:inherit;width:100%;justify-content:center;padding:13px}
+.fr__btn:disabled{opacity:.6;cursor:wait}
+.fr__msg{min-height:1.4em;font-size:15px}
+.fr__msg.is-ok{color:var(--basil)}
+.fr__msg.is-err{color:#ff7b7b}
