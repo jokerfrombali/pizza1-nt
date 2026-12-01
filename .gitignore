@@ -15,3 +15,7 @@ backups/
 .DS_Store
 .idea/
 .vscode/
+
+# Local printables, not part of the site
+print/
+.claude/
