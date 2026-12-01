@@ -244,6 +244,82 @@ const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /* события для Яндекс.Метрики */
 const YM_ID = 111258020;
+/* ---------- часы работы: всегда по времени Нижнего Тагила (UTC+5), а не по часам посетителя ---------- */
+const OPEN_H = 10, CLOSE_H = 20, TAGIL_OFFSET = 5 * 3600e3;
+const tagilNow = () => new Date(Date.now() + TAGIL_OFFSET);          // читать через getUTC*
+const isOpenNow = () => { const h = tagilNow().getUTCHours(); return h >= OPEN_H && h < CLOSE_H; };
+function nextOpen() {                                                 // ближайшее открытие (в «тагильских» UTC-полях)
+  const n = tagilNow();
+  const d = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), OPEN_H));
+  if (n.getUTCHours() >= OPEN_H) d.setUTCDate(d.getUTCDate() + 1);
+  return d;
+}
+const pad2 = n => String(n).padStart(2, '0');
+const tagilDayWord = d => {
+  const n = tagilNow();
+  const same = (a, b) => a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate();
+  if (same(d, n)) return 'сегодня';
+  const t = new Date(n); t.setUTCDate(t.getUTCDate() + 1);
+  return same(d, t) ? 'завтра' : `${pad2(d.getUTCDate())}.${pad2(d.getUTCMonth() + 1)}`;
+};
+function renderHours() {
+  const open = isOpenNow();
+  const pill = $('#hoursPill'), note = $('#closedNote');
+  if (open) { if (pill) pill.hidden = true; if (note) note.hidden = true; }
+  else {
+    const day = tagilDayWord(nextOpen());
+    if (pill) { pill.hidden = false; pill.innerHTML = `<i></i><b>Закрыто&nbsp;</b>до ${pad2(OPEN_H)}:00`; }
+    if (note) {
+      note.hidden = false;
+      note.innerHTML = `<b>🌙 Сейчас закрыты</b><span>Работаем ежедневно с ${pad2(OPEN_H)}:00 до ${CLOSE_H}:00 по времени Нижнего Тагила. Можно оформить <b>предзаказ на ${day}</b> — приготовим к удобному времени.</span>`;
+    }
+  }
+  const pf = $('#preField');
+  if (pf) {
+    pf.hidden = open;
+    const sel = $('#fPre');
+    if (!open && sel) {
+      const d = nextOpen(), day = tagilDayWord(d), keep = sel.value;
+      const ymd = `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+      let html = '';
+      for (let h = OPEN_H; h < CLOSE_H; h++) {
+        const v = `${ymd} ${pad2(h)}:00`;
+        html += `<option value="${v}">${day} к ${pad2(h)}:00${h === OPEN_H ? ' (к открытию)' : ''}</option>`;
+      }
+      sel.innerHTML = html;
+      if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
+    }
+  }
+  const sb = $('#modalSubmit');
+  if (sb && !sb.disabled) sb.textContent = open ? 'Подтвердить заказ' : 'Оформить предзаказ';
+  const co = $('#checkout');
+  if (co) co.textContent = open ? 'Оформить заказ' : 'Оформить предзаказ';
+}
+
+/* ---------- контакты с прошлого заказа (только в браузере посетителя) ---------- */
+const ME_LS = 'pizza1_me';
+function loadMe() {
+  let me = null;
+  try { me = JSON.parse(localStorage.getItem(ME_LS)); } catch {}
+  if (!me) return;
+  const fill = (id, v) => { const el = $(id); if (el && !el.value && v) el.value = v; };
+  fill('#fName', me.name); fill('#fPhone', me.phone); fill('#fAddr', me.addr);
+  if (me.zone && !loadMe.done) {
+    const i = ZONES.findIndex(z => z.area === me.zone);
+    if (i >= 0) { zoneIdx = i; $('#fZone').value = String(i); }
+  }
+  loadMe.done = true;
+}
+function saveMe() {
+  try {
+    localStorage.setItem(ME_LS, JSON.stringify({
+      name: $('#fName').value.trim(), phone: $('#fPhone').value.trim(),
+      addr: fulfil === 'delivery' ? $('#fAddr').value.trim() : (JSON.parse(localStorage.getItem(ME_LS) || '{}').addr || ''),
+      zone: fulfil === 'delivery' && zoneChosen() ? zone().area : (JSON.parse(localStorage.getItem(ME_LS) || '{}').zone || '')
+    }));
+  } catch {}
+}
+
 function ym_goal(name, params) {
   try { if (window.ym) ym(YM_ID, 'reachGoal', name, params || {}); } catch (e) {}
 }
@@ -580,8 +656,8 @@ function renderCart() {
     body.innerHTML = orderCardHTML() + `<div class="empty">
       ${OVEN_SVG}
       <p>Печь горячая, а корзина пустая.<br>Выберите пиццу — испечём.</p></div>`;
-    $('#cartFoot').innerHTML = `<button class="pill pill--amber" disabled>Оформить заказ</button>`;
-    renderOrderChip();
+    $('#cartFoot').innerHTML = `<button class="pill pill--amber" disabled>${isOpenNow() ? 'Оформить заказ' : 'Оформить предзаказ'}</button>`;
+    renderOrderChip(); renderHours();
     return;
   }
 
@@ -629,6 +705,7 @@ function renderCart() {
       ? `<p class="hint hint--warn">Добавьте ещё на ${rub(left)} — и доставка в район «${zone().area}» станет бесплатной.</p>`
       : `<p class="hint hint--ok">Доставка бесплатная: заказ больше ${rub(t.free)}.</p>`}
     <button class="pill pill--amber" id="checkout">Оформить заказ</button>`;
+  renderHours();
   renderOrderChip();
 }
 
@@ -1127,15 +1204,26 @@ function openCheckout() {
   const n = cart.reduce((a, l) => a + l.qty, 0);
   $('#cartRecap').textContent = `${n} поз. на ${rub(t.goods)} — заполните данные, и мы начнём печь.`;
   renderModalSum();
+  loadMe(); renderModalSum(); renderHours();
   $('#checkoutBlock').hidden = false;
   $('#cartPanel').classList.add('is-checkout');
-  $('#fName').focus();
+  if (!$('#fName').value) $('#fName').focus();
 }
 function closeCheckout() {
   $('#checkoutBlock').hidden = true;
   $('#cartPanel').classList.remove('is-checkout');
 }
 $('#modalCancel').addEventListener('click', closeCheckout);
+$('#payerShow').addEventListener('click', () => {
+  $('#payerWrap').hidden = false; $('#payerShow').hidden = true;
+});
+try {                                               // район с прошлого заказа — сразу и для расчёта в корзине
+  const me = JSON.parse(localStorage.getItem(ME_LS));
+  const i = me && me.zone ? ZONES.findIndex(z => z.area === me.zone) : -1;
+  if (i >= 0) { zoneIdx = i; renderCart(); }
+} catch {}
+renderHours();
+setInterval(renderHours, 60e3);
 $('#consentStar').addEventListener('click', e => {
   e.preventDefault(); e.stopPropagation();
   const n = $('#consentNote'), b = e.currentTarget;
@@ -1202,6 +1290,7 @@ $('#modalSubmit').addEventListener('click', () => {
     fulfil, payer,
     pay: PAY_LABEL[payMethod],
     consent: true,
+    pre: isOpenNow() ? '' : ($('#fPre').value || ''),
     company: payer === 'company' ? $('#fCompany').value.trim() : '',
     inn:     payer === 'company' ? $('#fInn').value.trim() : '',
     email:   payer === 'company' ? $('#fEmail').value.trim() : ''
@@ -1215,8 +1304,10 @@ $('#modalSubmit').addEventListener('click', () => {
   .then(r => r.json())
   .then(res => {
     if (!res.ok) throw new Error(res.error || 'fail');
+    saveMe();
     ym_goal('order_done', {
-      order_id: res.no || 0, sum: t.total,
+      order_price: t.total, currency: 'RUB',
+      order_id: res.no || 0, sum: t.total, preorder: res.pre ? 'да' : 'нет',
       fulfil: fulfil === 'pickup' ? 'самовывоз' : 'доставка',
       zone: fulfil === 'delivery' && zoneChosen() ? zone().area : '',
       payer: payer === 'company' ? 'юрлицо' : 'частное лицо'
@@ -1225,7 +1316,8 @@ $('#modalSubmit').addEventListener('click', () => {
     closeCheckout();
     closeCart();
     if (res.url) { setTimeout(() => { location.href = res.url; }, 1400); }
-    toast(payer === 'company'
+    if (res.pre) toast(`Предзаказ на ${sum} принят — приготовим ${res.pre.replace(' ', ' к ')}. Подтвердим по телефону, когда откроемся.`);
+    else toast(payer === 'company'
       ? `Заявка на ${sum} принята. Счёт отправим на почту, детали уточним по телефону.`
       : fulfil === 'pickup'
         ? `Заказ на ${sum} принят (${pay}). Заберёте через 15 минут!`

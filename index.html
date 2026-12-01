@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=01122026e">
+<link rel="stylesheet" href="styles.css?v=01122026f">
 <link rel="stylesheet" href="/seo.css?v=11092026">
 <link rel="canonical" href="https://pizza1nt.ru/">
 <link rel="icon" href="logo.png" type="image/png">
@@ -65,6 +65,7 @@
         Корзина <span class="pill__count" id="cartCount">0</span>
       </button>
       <button class="pill pill--dark" id="loginBtn">Войти</button>
+      <span class="hours-pill" id="hoursPill" hidden></span>
     </div>
   </div>
 </header>
@@ -190,6 +191,7 @@
     <p class="cart__title">Ваш заказ</p>
     <button class="cart__close" id="cartClose" aria-label="Закрыть корзину">✕</button>
   </div>
+  <div class="closed-note" id="closedNote" hidden></div>
   <div class="cart__body" id="cartBody"></div>
   <div class="cart__checkout" id="checkoutBlock" hidden>
     <button class="cart__back" id="modalCancel">← Назад к заказу</button>
@@ -208,6 +210,13 @@
       <p class="field__hint" id="zoneHint"></p>
     </div>
     <div class="field" id="addrField"><label for="fAddr">Адрес</label><input id="fAddr" class="ym-hide-content" data-ym-disable-keys="true" autocomplete="street-address" placeholder="Улица, дом, квартира"></div>
+    <div class="field" id="preField" hidden>
+      <label for="fPre">Когда приготовить</label>
+      <select id="fPre"></select>
+      <p class="field__hint">Сейчас мы закрыты — заказ примем как предзаказ и приготовим к выбранному времени.</p>
+    </div>
+    <button type="button" class="linkbtn" id="payerShow">Нужен счёт на юрлицо или ИП?</button>
+    <div id="payerWrap" hidden>
     <p class="modal__label">Плательщик</p>
     <div class="fulfil" id="payer" role="group" aria-label="Тип плательщика">
       <button data-payer="person" aria-pressed="true">Частное лицо</button>
@@ -218,6 +227,7 @@
       <div class="field"><label for="fInn">ИНН</label><input id="fInn" class="ym-hide-content" data-ym-disable-keys="true" inputmode="numeric" placeholder="10 или 12 цифр"></div>
       <div class="field"><label for="fEmail">E-mail для счёта</label><input id="fEmail" class="ym-hide-content" data-ym-disable-keys="true" inputmode="email" placeholder="buh@company.ru"></div>
       <p class="modal__pickup">Выставим счёт и пришлём закрывающие документы. Безналичная оплата в разработке — счёт подтвердим по телефону.</p>
+    </div>
     </div>
 
     <div class="field" hidden>
@@ -274,7 +284,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="app.js?v=01122026e"></script>
+<script src="app.js?v=01122026f"></script>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">

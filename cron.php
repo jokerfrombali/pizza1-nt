@@ -21,7 +21,10 @@ tg_queue_flush();
 
 foreach (orders_all(300) as $o) {
     if ($o['status'] !== 'new') { continue; }
-    $age = $now - $o['created'];
+    /* предзаказ: напоминаем только после наступления его времени, а не ночью */
+    $start = !empty($o['pre']) ? max((int)$o['pre'], (int)$o['created']) : (int)$o['created'];
+    if ($now < $start) { continue; }
+    $age = $now - $start;
 
     if ($age >= $WARN_2 && empty($o['warn2'])) {
         $o['warn2'] = $now;

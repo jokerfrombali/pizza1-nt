@@ -158,6 +158,9 @@ function tg_text($o) {
     global $STATUSES, $SITE;
     $L = array();
     $L[] = '🍕 <b>ЗАКАЗ №' . $o['no'] . '</b> — ' . $STATUSES[$o['status']];
+    if (!empty($o['pre'])) {
+        $L[] = '⏰ <b>ПРЕДЗАКАЗ на ' . date('d.m в H:i', (int)$o['pre']) . '</b> (оформлен ' . date('d.m H:i', (int)$o['created']) . ')';
+    }
     $L[] = '';
     foreach ($o['items'] as $it) {
         $L[] = '• ' . $it['name'] . ' × ' . $it['qty'] . ' — ' . money($it['sum']);
@@ -266,4 +269,22 @@ function lead_send($text, $chat, $thread) {
     $why = isset($r['description']) ? $r['description'] : 'ошибка';
     tg_call('sendMessage', array('chat_id' => $OWNER_ID, 'parse_mode' => 'HTML',
         'text' => $text . "\n\n⚠️ В группу заявок не отправилось: " . htmlspecialchars($why, ENT_QUOTES, 'UTF-8')));
+}
+
+/* Часы работы — по времени Нижнего Тагила (часовой пояс задан в начале файла: Asia/Yekaterinburg). */
+$OPEN_H  = 10;
+$CLOSE_H = 20;
+
+function shop_is_open($ts = null) {
+    global $OPEN_H, $CLOSE_H;
+    $h = (int) date('G', $ts === null ? time() : $ts);
+    return $h >= $OPEN_H && $h < $CLOSE_H;
+}
+
+/* ближайшее открытие: сегодня в 10:00, если ещё рано, иначе завтра в 10:00 */
+function shop_next_open($ts = null) {
+    global $OPEN_H;
+    $ts = $ts === null ? time() : $ts;
+    $today = mktime($OPEN_H, 0, 0, (int)date('n', $ts), (int)date('j', $ts), (int)date('Y', $ts));
+    return $ts < $today ? $today : strtotime('+1 day', $today);
 }

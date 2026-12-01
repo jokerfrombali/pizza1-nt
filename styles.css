@@ -1038,3 +1038,11 @@ body.no-scroll{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .consent__star{display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px 0 -8px 2px;padding:0;border:0;background:none;color:var(--amber-lt);font-size:20px;font-weight:700;line-height:1;cursor:pointer;vertical-align:middle}
 .consent__note{margin:-6px 0 14px;padding:10px 14px;background:var(--bg-3);border-radius:12px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .payopts small.muted,.payopts [data-p="cash"] small{color:var(--muted);text-transform:none;letter-spacing:0;font-size:11px}
+/* часы работы: плашка у корзины и заметка в корзине */
+.hours-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--bg-3);border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+.hours-pill i{width:7px;height:7px;border-radius:50%;background:var(--ember)}
+@media (max-width:640px){.hours-pill{padding:6px 9px;font-size:11px;gap:5px}.hours-pill b{display:none}}
+.closed-note{margin:0 18px 10px;padding:12px 14px;border-radius:14px;background:rgba(226,30,34,.10);border:1px solid rgba(226,30,34,.40);font-size:13.5px;line-height:1.45}
+.closed-note b:first-child{display:block;font-size:14.5px;margin-bottom:3px}
+.closed-note span{color:var(--text)}
+.linkbtn{background:none;border:0;padding:4px 0;margin:0 0 14px;color:var(--amber-lt);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

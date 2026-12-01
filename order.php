@@ -77,6 +77,15 @@ foreach ($items as $it) { if (!empty($it['pizza'])) { $slices += (int) $it['qty'
 $box = box_cost($slices);
 $box_sent = (int) (isset($data['box']) ? $data['box'] : 0);
 
+/* ---------- часы работы: вне их заказ принимается только как предзаказ ---------- */
+$pre = 0;
+if (!shop_is_open()) {
+    $want = isset($data['pre']) ? strtotime((string)$data['pre']) : false;
+    $next = shop_next_open();
+    $lastSlot = $next + ($CLOSE_H - $OPEN_H - 1) * 3600;   // последний слот — за час до закрытия
+    $pre = ($want && $want >= $next && $want <= $lastSlot) ? $want : $next;
+}
+
 $cnt = $DIR . '/counter.txt';
 $no  = file_exists($cnt) ? ((int) file_get_contents($cnt) + 1) : 1;
 @file_put_contents($cnt, $no);
@@ -100,7 +109,8 @@ $o = array(
     'consent' => !empty($data['consent']) ? time() : 0,
     'company' => g($data, 'company', 120), 'inn' => g($data, 'inn', 20),
     'email' => g($data, 'email', 80),
-    'eta' => 0, 'bonus' => 0
+    'eta' => 0, 'bonus' => 0,
+    'pre' => $pre
 );
 
 order_save($o);
@@ -130,6 +140,6 @@ if (isset($r['result']['message_id'])) {
     ));
 }
 
-sms_send($phone, 'Заказ №' . $no . ' принят. Статус: ' . $SITE . '/z.php?k=' . $key);
+sms_send($phone, 'Заказ №' . $no . ($pre ? ' (предзаказ на ' . date('d.m H:i', $pre) . ')' : '') . ' принят. Статус: ' . $SITE . '/z.php?k=' . $key);
 
-echo json_encode(array('ok' => true, 'no' => $no, 'url' => $SITE . '/z.php?k=' . $key));
+echo json_encode(array('ok' => true, 'no' => $no, 'pre' => $pre ? date('d.m H:i', $pre) : '', 'url' => $SITE . '/z.php?k=' . $key));
