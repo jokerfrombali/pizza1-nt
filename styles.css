@@ -1046,3 +1046,12 @@ body.no-scroll{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .closed-note b:first-child{display:block;font-size:14.5px;margin-bottom:3px}
 .closed-note span{color:var(--text)}
 .linkbtn{background:none;border:0;padding:4px 0;margin:0 0 14px;color:var(--amber-lt);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* --- резерв места под блоки, которые рисует app.js: без сдвига макета (CLS) --- */
+.stories__row{min-height:clamp(125px,35vw,146px)}
+@media (min-width:721px) and (max-width:900px){.stories__row{min-height:192px}}
+@media (min-width:901px) and (max-width:1180px){.stories__row{min-height:147px}}
+@media (min-width:1181px){.stories__row{min-height:clamp(183px,13.4vw,190px)}}
+.tabs{min-height:70px}
+#sections{min-height:1500px}
+.foot__org{color:var(--muted)}

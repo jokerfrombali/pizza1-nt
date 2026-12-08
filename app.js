@@ -476,6 +476,11 @@ function renderMenu() {
       <div class="grid">${items.map(cardHTML).join('')}</div>
     </section>`;
   }).join('');
+
+  /* первые фото в зоне видимости грузим сразу (иначе lazy задерживает LCP) */
+  document.querySelectorAll('#sections .pizza-photo').forEach((im, i) => {
+    if (i < 4) { im.loading = 'eager'; if (i < 2) im.fetchPriority = 'high'; }
+  });
 }
 
 /* ---------- карточка товара ---------- */
