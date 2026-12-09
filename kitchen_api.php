@@ -4,8 +4,7 @@
    ============================================================ */
 require dirname(__FILE__) . '/lib.php';
 
-session_name('pzkitchen');
-session_start();
+kitchen_session_start();
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');

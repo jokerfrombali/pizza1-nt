@@ -5,8 +5,7 @@
    ============================================================ */
 require dirname(__FILE__) . '/lib.php';
 
-session_name('pzkitchen');
-session_start();
+kitchen_session_start();
 
 header('X-Robots-Tag: noindex');
 if (empty($_SESSION['kit'])) { http_response_code(403); exit('403'); }

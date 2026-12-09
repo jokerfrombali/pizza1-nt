@@ -40,6 +40,9 @@ var seen = {};            /* ключи заказов, которые уже в
 var firstLoad = true;
 var alarmOn = false;
 var soundOn = false;
+try { soundOn = localStorage.getItem('pz_sound') === '1'; } catch (e) {}
+var lastOk = Date.now();   /* последний успешный опрос */
+var offline = false;
 var openKey = null;
 
 /* ---------- время ---------- */
@@ -60,6 +63,7 @@ function beep() {
   if (!soundOn) { return; }
   try {
     if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); }
+    if (actx.state === 'suspended') { actx.resume(); }
     var t = actx.currentTime;
     [0, 0.28, 0.56].forEach(function (off) {
       var o = actx.createOscillator(), g = actx.createGain();
@@ -76,8 +80,52 @@ document.getElementById('sound').addEventListener('click', function () {
   soundOn = !soundOn;
   this.classList.toggle('is-on', soundOn);
   this.textContent = soundOn ? '🔊 Звук включён' : '🔇 Звук выключен';
+  try { localStorage.setItem('pz_sound', soundOn ? '1' : '0'); } catch (e) {}
   if (soundOn) { beep(); }
 });
+/* после перезагрузки звук помнится, но браузер разрешает его только после
+   касания экрана — первое же касание «будит» аудио */
+function wakeAudio() {
+  if (!soundOn) { return; }
+  try {
+    if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); }
+    if (actx.state === 'suspended') { actx.resume(); }
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', wakeAudio);
+(function () {
+  var b = document.getElementById('sound');
+  b.classList.toggle('is-on', soundOn);
+  b.textContent = soundOn ? '🔊 Звук включён' : '🔇 Звук выключен';
+})();
+
+/* экран планшета не гаснет, пока открыта доска */
+var wl = null;
+function keepAwake() {
+  try {
+    if (!navigator.wakeLock || document.hidden) { return; }
+    navigator.wakeLock.request('screen').then(function (l) {
+      wl = l;
+      l.addEventListener('release', function () { wl = null; });
+    }).catch(function () {});
+  } catch (e) {}
+}
+
+/* нет связи с сервером дольше 20 секунд: красная плашка и сигнал */
+var offEl = document.createElement('div');
+offEl.className = 'koffline';
+offEl.hidden = true;
+offEl.textContent = 'НЕТ СВЯЗИ С СЕРВЕРОМ — новые заказы не видны. Проверьте Wi-Fi и откройте заказы в Telegram';
+document.body.appendChild(offEl);
+var offTimer = null;
+function setOffline(on) {
+  if (on === offline) { return; }
+  offline = on;
+  offEl.hidden = !on;
+  if (on) { beep(); offTimer = setInterval(beep, 8000); }
+  else { clearInterval(offTimer); offTimer = null; }
+}
+setInterval(function () { setOffline(Date.now() - lastOk > 20000); }, 3000);
 
 var alarmTimer = null;
 function setAlarm(on) {
@@ -102,6 +150,11 @@ function api(q, body) {
     opt.headers = { 'Content-Type': 'application/json' };
     opt.body = JSON.stringify(body);
   }
+  if (window.AbortController) {
+    var ac = new AbortController();
+    opt.signal = ac.signal;
+    setTimeout(function () { ac.abort(); }, 10000);
+  }
   return fetch('kitchen_api.php?' + q, opt).then(function (r) {
     if (r.status === 403) { location.href = 'kitchen.php'; throw new Error('auth'); }
     return r.json();
@@ -118,13 +171,16 @@ function load() {
     j.orders.forEach(function (o) {
       if (!seen[o.key]) {
         seen[o.key] = 1;
-        if (!firstLoad && o.status === 'new') { fresh = true; }
+        /* при первой загрузке сегодняшней доски новые заказы тоже сигналят */
+        if (o.status === 'new' && (!firstLoad || !j.locked)) { fresh = true; }
       }
     });
     firstLoad = false;
     orders = j.orders;
     if (fresh) { setAlarm(true); }
     if (alarmOn && !orders.some(function (o) { return o.status === 'new'; })) { setAlarm(false); }
+    lastOk = Date.now();
+    setOffline(false);
     stateEl.classList.remove('is-bad');
     render();
   }).catch(function () {
@@ -453,5 +509,6 @@ document.getElementById('nextDay').addEventListener('click', function () { shift
 if (B.dataset.nopass) { B.classList.add('has-warn'); }
 load();
 setInterval(load, POLL);
-document.addEventListener('visibilitychange', function () { if (!document.hidden) { load(); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { load(); keepAwake(); } });
+keepAwake();
 })();

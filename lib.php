@@ -10,6 +10,20 @@ date_default_timezone_set('Asia/Yekaterinburg');
 $DIR = dirname(__FILE__) . '/orders';
 if (!is_dir($DIR)) { @mkdir($DIR, 0700); }
 
+/* Сессия кухни: живёт 30 дней и хранится в своей папке, чтобы её не чистил
+   сборщик мусора PHP (по умолчанию 24 минуты) и чужие сайты на хостинге. */
+function kitchen_session_start() {
+    global $DIR;
+    $life = 30 * 86400;
+    $sd = $DIR . '/_sess';
+    if (!is_dir($sd)) { @mkdir($sd, 0700); }
+    if (is_dir($sd) && is_writable($sd)) { @session_save_path($sd); }
+    @ini_set('session.gc_maxlifetime', (string) $life);
+    session_name('pzkitchen');
+    session_set_cookie_params($life, '/');
+    session_start();
+}
+
 $STATUSES = array(
     'new'        => 'Заказ принят',
     'accepted'   => 'Подтверждён',
